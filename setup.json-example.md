@@ -2,16 +2,19 @@
 {
   "contentLanguages": [
     {
+      "id":1,
       "name": "Italiano",
       "isoCode": "it",
       "isDefault": false
     },
     {
+      "id":2,
       "name": "Inglese",
       "isoCode": "en",
       "isDefault": true
     },
     {
+      "id":3,
       "name": "Francese",
       "isoCode": "fr",
       "isDefault": false
@@ -174,63 +177,89 @@
                   "success": "Castello creato correttamente",
                   "fail": "Errore durante la creazione"
                 },
-                "fields": [
-                  {
-                    "multiLang": true,
-                    "key": "nome",
-                    "type": "text",
-                    "label": "Nome",
-                    "validators": {
-                      "required": true
+                "fields": {
+                  "en":[
+                    {
+                      "key": "nome",
+                      "type": "text",
+                      "label": "Nome (it)",
+                      "validators": {
+                        "required": true
+                      }
+                    },
+                    {
+                      "key": "immagine",
+                      "type": "file",
+                      "label": "Logo (it)",
+                      "options": {
+                        "api": {
+                          "upload": "documenti/upload?container=news_images",
+                          "delete": "documenti"
+                        },
+                        "allowedContentTypes": [
+                          ".png",
+                          ".jpg",
+                          ".jpeg"
+                        ]
+                      }
                     }
-                  },
-                  {
-                    "key": "codice",
-                    "type": "text",
-                    "label": "Codice",
-                    "validators": {
-                      "required": true
+                    ],
+                  "it":[
+                    {
+                      "key": "nome",
+                      "type": "text",
+                      "label": "Nome (en)"
+                    },
+                    {
+                      "key": "immagine",
+                      "type": "file",
+                      "label": "Logo (en)",
+                      "options": {
+                        "api": {
+                          "upload": "documenti/upload?container=news_images",
+                          "delete": "documenti"
+                        },
+                        "allowedContentTypes": [
+                          ".png",
+                          ".jpg",
+                          ".jpeg"
+                        ]
+                      }
                     }
-                  },
-                  {
-                    "type": "select",
-                    "key": "aziendaId",
-                    "label": "Seleziona azienda",
-                    "placeholder": "Nessun azienda selezionata",
-                    "class": "col-sm-12",
-                    "options": "aziende/select/options"
-                  },
-                  {
-                    "key": "immagine",
-                    "type": "file",
-                    "label": "Logo",
-                    "options": {
-                      "api": {
-                        "upload": "documenti/upload?container=news_images",
-                        "delete": "documenti"
+                  ],
+                  "base":[
+                    {
+                      "key": "codice",
+                      "type": "text",
+                      "label": "Codice",
+                      "validators": {
+                        "required": true
+                      }
+                    },
+                    {
+                      "type": "select",
+                      "key": "aziendaId",
+                      "label": "Seleziona azienda",
+                      "placeholder": "Nessun azienda selezionata",
+                      "class": "col-sm-12",
+                      "options": "aziende/select/options"
+                    },
+                    {
+                      "type": "lat_lng",
+                      "lng": {
+                        "label": "Longitude",
+                        "key": "longitude"
                       },
-                      "allowedContentTypes": [
-                        ".png",
-                        ".jpg",
-                        ".jpeg"
-                      ]
+                      "lat": {
+                        "label": "Latitude",
+                        "key": "latitude"
+                      },
+                      "validators": {
+                        "required": true
+                      }
                     }
-                  },
-                  {
-                    "type": "lat_lng",
-                    "lng": {
-                      "label": "Longitude",
-                      "key": "longitude"
-                    },
-                    "lat": {
-                      "label": "Latitude",
-                      "key": "latitude"
-                    },
-                    "validators": {
-                      "required": true
-                    }
-                  }
-                ]
+                  ]
+                }
               }
             ]
           }
