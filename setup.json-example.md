@@ -92,9 +92,27 @@
                   "endpoint": "castelli/sort"
                 },
                 "noDataLabel": "Nessun castello trovato",
+                "generalActions": [
+                  {
+                    "name": "Export csv",
+                    "content": "Export CSV <i class='fa fa-download'></i> ",
+                    "class": "success",
+                    "config": {
+                      "endpoint": "export_csv",
+                      "method": "get",
+                      "responseType": "file_download",
+                      "file": {
+                        "name": "castelli_list",
+                        "extension": "csv"
+                      },
+                      "refreshAfter": false
+                    }
+                  }
+                ],
                 "actions": {
                   "columnTitle": "Azioni",
                   "add": {
+                    "name": "Add",
                     "content": "<i class='fa fa-plus'></i>",
                     "class": "success",
                     "config": {
@@ -103,7 +121,21 @@
                   },
                   "list": [
                     {
-                      "name": "edit",
+                      "name": "Duplicate",
+                      "content": "<i class='fa fa-copy'></i>",
+                      "class": "default",
+                      "config": {
+                        "path": "castelli/create",
+                        "params": {
+                          "loadData": true,
+                          "id": true,
+                          "endpoint": "castelli"
+                        },
+                        "titleField": "nome"
+                      }
+                    },
+                    {
+                      "name": "Edit",
                       "content": "<i class='fa fa-edit'></i>",
                       "class": "warning",
                       "config": {
@@ -112,7 +144,7 @@
                       }
                     },
                     {
-                      "name": "delete",
+                      "name": "Delete",
                       "content": "<i class='fa fa-trash'></i>",
                       "class": "danger",
                       "config": {
