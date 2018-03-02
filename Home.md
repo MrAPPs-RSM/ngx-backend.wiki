@@ -6,7 +6,7 @@ Your API must have a route defined in your **enviroment.ts** which returns a JSO
 
 ## Enviroment 
 
-Create the folder *src/enviroments* and put the following files into it:
+In the folder *src/enviroments* put the following files into it:
 
 * [enviroment.ts](https://github.com/MrAPPs-RSM/ngx-backend/wiki/enviroment.ts-example)
 * enviroment.prod.ts (only for production)
