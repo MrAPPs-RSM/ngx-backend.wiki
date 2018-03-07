@@ -2,19 +2,18 @@ Profile page, is a simple page like all the other pages defined in your [setup.j
 
 ```json
 {
-   ...
    "pages": [
        {
          "path": "profile",
          "type": "profile",
          "params": {
            "menu": {
-           "title": "Profile",
-           "sidebar": false,
-           "breadcrumbLevel": 1
+             "title": "Profile",
+             "sidebar": false,
+             "breadcrumbLevel": 1
+           }
          }
-      }
-    }
+       }
    ]
 }
 ```
