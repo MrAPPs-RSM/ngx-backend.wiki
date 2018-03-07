@@ -25,7 +25,7 @@ languages: [
 }
 ```
 
-Each language must have a **name** and an **isoCode**.
+Each language must have a **name** and an **isoCode**. Please note the **currentLang** value, which determines the default language of the backend (it's called currentLang, because it will change based on the user's choice).
 
 ## Translations 
 
@@ -87,3 +87,31 @@ export const translations = {
 To allow admins to change backend language, you must add the [profile page](https://github.com/MrAPPs-RSM/ngx-backend/wiki/profile)
 
 ## Content languages
+
+To define content languages, you must add them in your [setup.json](https://github.com/MrAPPs-RSM/ngx-backend/wiki/setup.json-example).
+
+```json
+{
+  "contentLanguages": [
+    {
+      "id": 1,
+      "name": "Italiano",
+      "isoCode": "it",
+      "isDefault": false
+    },
+    {
+      "id": 2,
+      "name": "English",
+      "isoCode": "en",
+      "isDefault": true
+    }
+  ],
+  "pages": [...]
+}
+```
+
+Each language must have **id**, **name**, **isoCode** and the **isDefault** value to determine which is the default language.
+
+### Notes
+
+Languages defined as content languages, are visible only if the form or the table supports multi-lang contents. To define them, please read [forms configuration](https://github.com/MrAPPs-RSM/ngx-backend/wiki/forms-configuration) and [tables configuration](https://github.com/MrAPPs-RSM/ngx-backend/wiki/tables-configuration).
