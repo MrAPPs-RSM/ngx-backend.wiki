@@ -3,7 +3,7 @@ Languages are divided into 2 typologies:
 * **Backend languages** (translations of the admin panel)
 * **Content languages** (for multi-lang contents in your database)
 
-## Backend languages
+# Backend languages
 
 To define backend languages, you must create them in your [enviroment.ts](https://github.com/MrAPPs-RSM/ngx-backend/wiki/enviroment.ts-example).
 
@@ -86,7 +86,7 @@ export const translations = {
 
 To allow admins to change backend language, you must add the [profile page](https://github.com/MrAPPs-RSM/ngx-backend/wiki/profile)
 
-## Content languages
+# Content languages
 
 To define content languages, you must add them in your [setup.json](https://github.com/MrAPPs-RSM/ngx-backend/wiki/setup.json-example).
 
