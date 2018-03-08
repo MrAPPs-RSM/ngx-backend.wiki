@@ -35,6 +35,7 @@ The **params** object is the main property for each page, and it has the followi
 | title          | string   | yes      | Title of the page visible in header and breadcrumbs                        |                                     
 | sidebar        | boolean  | no       | If false, the page will not be accessible from the sidebar                 |
 | breadcrumbLevel| number   | no       | Determines breadcrumb level of the page                                    |
+| order          | number   | no       | Order of the page in the sidebar                                           |
 
 
 
