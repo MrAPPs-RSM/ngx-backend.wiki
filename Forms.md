@@ -156,7 +156,7 @@ For tinyMce init, please see [tinyMce docs](https://www.tinymce.com/docs/)
 
 ### Checkbox
 
-You can add the **checked** option to set a default value to the checkbox.
+You can add the **checked** property to set a default value to the checkbox.
 ```json
 {
   "key": "visible",
@@ -168,7 +168,7 @@ You can add the **checked** option to set a default value to the checkbox.
 
 ### Date
 
-You can add the **isDateTime** option to choose if picker must select also time or only date.
+You can add the **isDateTime** property to choose if picker must select also time or only date.
 ```json
 {
   "key": "date",
@@ -198,6 +198,53 @@ Since you will need two fields, you have to define two grouped [date fields](#da
 }
 ```
 
+### Select
+
+You must add the **options** property to define the options of the select. It can be an array or and endpoint, but the data must have the following structure:
+```json
+[
+  {
+    "id": 1,
+    "text": "Value 1"
+  }
+]
+```
+
+You can add **multiple** property to define if the field can allow multiple selection.
+
+# TODO: explain dependsOn 
+
+```json
+{
+  "type": "select",
+  "key": "key",
+  "label": "Select values",
+  "placeholder": "Select...",
+  "options": "endpoint/options",
+  "multiple": true
+}
+```
+
+### File upload
+```json
+{
+  "key": "logo",
+  "type": "file",
+  "label": "Logo",
+  "options": {
+    "api": {
+      "upload": "endoint/upload",
+    },
+    "multiple": true,
+    "maxFiles": 5,
+    "allowedContentTypes": [
+      ".png",
+      ".jpg",
+      ".jpeg"
+    ]
+  }
+}
+```
 
 
 ## API
