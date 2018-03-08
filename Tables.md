@@ -154,6 +154,14 @@ If you want to make an action that will download a file, you can do this in the 
 }
 ```
 
+## API 
+
+The table will make the following HTTP requests 
+
+- *GET* /endpoint/count (to count the data)
+- *GET* /endpoint (to fetch the data)
+- *PATCH* /endpoint/sort (if drag&drop enabled for sorting)
+
 
  
 
