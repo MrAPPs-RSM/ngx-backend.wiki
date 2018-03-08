@@ -158,13 +158,8 @@ If you want to make an action that will download a file, you can do this in the 
 
 The table will make the following HTTP requests 
 
-- *GET* /endpoint/count (to count the data)
-- *GET* /endpoint (to fetch the data)
-- *PATCH* /endpoint/sort (if drag&drop enabled for sorting)
+- **GET** */endpoint/count* (to count the data)
+- **GET** */endpoint* (to fetch the data)
+- **PATCH** */endpoint/sort* (if drag&drop enabled for sorting)
 
-
- 
-
-
-
-Some examples can be found in [setup.json](https://github.com/MrAPPs-RSM/ngx-backend/wiki/setup.json-example)
+Examples can be found in [setup.json](https://github.com/MrAPPs-RSM/ngx-backend/wiki/setup.json-example)
