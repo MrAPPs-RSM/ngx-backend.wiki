@@ -1,0 +1,211 @@
+Form is a type of page which can contains forms, it's useful to create or edit data.
+
+## Configuration 
+
+| Name                 | Type    | Required | Description                                                          |
+|----------------------|---------|----------|----------------------------------------------------------------------|
+| title                | string  | no       | Title displayed in form header                                       |
+| isEdit               | boolean | no       | Required if the form is for edit an entity                           |
+| api                  | Object  | yes      | Api configuration                                                    |
+| api.endpoint         | string  | yes      | Endpoint where to send/retrieve data                                 |
+| api.filter           | string  | no       | If enabled, form will call endpoint?filter=filter                    |
+| submit               | Object  | no       | Submit configuration                                                 |
+| submit.label         | string  | no       | Submit button label. Default: 'Save'                                 |
+| submit.confirm       | boolean | no       | If true, a confirmation modal will be opened after submit            |
+| submit.refreshAfter  | boolean | no       | If true, refresh data after submit (makes a GET request to endpoint) |
+| submit.redirectAfter | string  | no       | Path to redirect after submit (eg: /list)                            |
+| fields               | Array   | yes      | Please see [fields](#fields)                                         |
+
+## Fields
+
+Fields defines the structure of the form. Since ngx-backend support [multi-language](https://github.com/MrAPPs-RSM/ngx-backend/wiki/languages) contents, the object **fields** has the following structure
+
+```json
+"fields": {
+  "base": [],
+  "en": [],
+  "it": [],
+}
+```
+
+Where **base** is for non-multi-language fields (eg. select, files ...) and **en**, **it**, or another **isoCode** defined in your [content-languages](https://github.com/MrAPPs-RSM/ngx-backend/wiki/languages#content-languages).
+
+As you have noticed, this keys are arrays of fields. Each field has the following structure:
+
+| Name        | Type    | Required | Description                                              |
+|-------------|---------|----------|----------------------------------------------------------|
+| type        | string  | yes      | Field type. Please see [field types](#field-types)       |
+| label       | string  | yes      | Field label                                              |
+| key         | string  | yes      | Key of the field in the form, must be unique in the form |
+| placeholder | string  | no       | Placeholder                                              |
+| value       | any     | no       | Default value of the field                               |
+| description | string  | no       | Field description (appears under the field)              |
+| class       | string  | no       | Custom CSS class of the field                            |
+| hidden      | boolean | no       | If true, it will be a hidden field                       |
+| disabled    | boolean | no       | If true, it will be a disabled field (readonly)          |
+| validators  | Object  | no       | Please see [validators](#validators)                     |
+
+## Validators 
+
+Validators are useful to locally validate fields before submit the form. They are:
+
+* required 
+* minLength (for strings)
+* maxLength (for strings)
+* pattern (for strings)
+* min (for numbers)
+* max (for numbers)
+
+Validators can be set on fields like the following way:
+
+```json
+...
+"validators" {
+  "required": true,
+  "minLength": 4,
+  "maxLength": 8,
+  "pattern": "some_regex_pattern",
+  "min": 0,
+  "max: 100
+}
+```
+
+## Field types
+
+Actually, ngx-backend supports the following field-types:
+
+* [Text](#text)
+* [Textarea](#textarea)
+* [Email](#email)
+* [Url](#url)
+* [Number](#number)
+* [Password](#password)
+* [Checkbox](#checkbox)
+* [Color](#color)
+* [Date time](#date)
+* [Date time range](#date-range)
+* [Select](#select)
+* [File upload](#file-upload)
+* [Map](#map)
+* [List details](#list-details)
+
+### Text
+```json
+{
+  "key": "name",
+  "type": "text",
+  "label": "Name"
+}
+```
+
+### Textarea
+
+For tinyMce init, please see [tinyMce docs](https://www.tinymce.com/docs/)
+
+```json
+{
+  "key": "description",
+  "type": "textarea",
+  "label": "Description",
+  "options": {
+    "tinyMce": {
+      "init": ""
+    }
+  }
+}
+```
+
+### Email
+```json
+{
+  "key": "email",
+  "type": "email",
+  "label": "Email"
+}
+```
+
+### Url
+```json
+{
+  "key": "url",
+  "type": "url",
+  "label": "Url"
+}
+```
+
+### Number
+```json
+{
+  "key": "number",
+  "type": "number",
+  "label": "Number"
+}
+```
+
+### Password
+
+**INFO: future support for confirmation check**
+
+```json
+{
+  "key": "password",
+  "type": "password",
+  "label": "Password"
+}
+```
+
+### Checkbox
+
+You can add the **checked** option to set a default value to the checkbox.
+```json
+{
+  "key": "visible",
+  "type": "checkbox",
+  "label": "Visible",
+  "checked": true
+}
+```
+
+### Date
+
+You can add the **isDateTime** option to choose if picker must select also time or only date.
+```json
+{
+  "key": "date",
+  "type": "date",
+  "label": "Date",
+  "isDateTime": true
+}
+```
+
+### Date range
+
+Since you will need two fields, you have to define two grouped [date fields](#date)
+```json
+{
+  "startDate": {
+    "key": "start",
+    "type": "date",
+    "label": "Start",
+    "isDateTime": true
+  },
+  "endDate": {
+    "key": "end",
+    "type": "date",
+    "label": "End",
+    "isDateTime": true
+  }
+}
+```
+
+
+
+## API
+
+The form will make the following HTTP requests
+
+- **GET** */endpoint/:id* (if is an edit form, this method will retrieve the current entity data)
+- **PATCH** */endpoint/:id* (if is an edit form, this method will update the entity data)
+- **PUT** */endpoint* (if is a creation form, this method will create a new entity)
+
+
