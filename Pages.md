@@ -4,8 +4,8 @@ At the moment, the following types are supported:
 
 * [Dashboard](https://github.com/MrAPPs-RSM/ngx-backend/wiki/dashboard)
 * Group
-* [Table](https://github.com/MrAPPs-RSM/ngx-backend/wiki/table)
-* [Form](https://github.com/MrAPPs-RSM/ngx-backend/wiki/form)
+* [Table](https://github.com/MrAPPs-RSM/ngx-backend/wiki/tables)
+* [Form](https://github.com/MrAPPs-RSM/ngx-backend/wiki/forms)
 * [Profile](https://github.com/MrAPPs-RSM/ngx-backend/wiki/profile) (required if you want to allow your users to manage [languages](https://github.com/MrAPPs-RSM/ngx-backend/wiki/languages))
 
 ## Configuration
