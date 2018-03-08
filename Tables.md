@@ -84,8 +84,7 @@ All the actions have the same structure. Please note that **generalActions** and
 
 ### Params
 
-
-
+# TODO: write documentation when completed
 
 ## Basic action examples
 
