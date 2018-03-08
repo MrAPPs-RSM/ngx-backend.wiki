@@ -69,6 +69,93 @@ All the actions have the same structure. Please note that **generalActions** and
 | visibleOn | string | no       | Hide action only if the boolean field of the row is false                    |
 | config    | Object | yes      | Please see [config](#config)                                                 |
 
+### Config
+
+| Name         | Type    | Required | Description                                                                     |
+|--------------|---------|----------|---------------------------------------------------------------------------------|
+| path         | string  | no       | If action must redirect to a path                                               |
+| titleField   | string  | no       | If path contains ':title', this part will be replaced with the field of the row |
+| endpoint     | string  | no       | If action must call and endpoint                                                |
+| confirm      | boolean | no       | If true, a confirmation modal will be opened after action click                 |
+| method       | string  | no       | If endpoint is defined, this will be the method to use to call endpoint         |
+| refreshAfter | boolean | no       | If false, will not refresh table data after action (Default: true)              |
+| responseType | string  | no       | Available types: 'file_download'. Check [this](#download-file-action-example)   |
+| params       | Object  | no       | Please see [params](#params)                                                    |
+
+### Params
+
+
+
+
+## Basic action examples
+
+Here are the examples for the basic CRUD operations
+
+### Create
+
+```json
+{
+  "name": "Create new",
+  "content": "<i class='fa fa-plus'><\/i>",
+  "class": "primary",
+  "config": {
+    "path": "entity/create"
+  }
+}
+```
+
+### Edit
+
+```json
+{
+  "name": "Edit",
+  "content": "<i class='fa fa-edit'><\/i>",
+  "class": "warning",
+  "config": {
+    "path": "entity/edit/:id/:title",
+    "titleField": "nome"
+  }
+}
+```
+
+### Delete
+
+```json
+{
+  "name": "Delete",
+  "content": "<i class='fa fa-trash'><\/i>",
+  "class": "danger",
+  "config": {
+    "endpoint": "entity/:id",
+    "method": "delete",
+    "confirm": true
+  }
+}
+```
+
+### Download file action example
+
+If you want to make an action that will download a file, you can do this in the following way:
+
+```json
+{
+  "name": "Export csv",
+  "content": "Export CSV <i class='fa fa-download'><\/i> ",
+  "class": "success",
+  "config": {
+    "endpoint": "export/csv",
+    "method": "get",
+    "responseType": "file_download",
+    "file": {
+      "name": "downloaded_file_name",
+      "extension": "csv"
+    },
+    "refreshAfter": false
+  }
+}
+```
+
+
  
 
 
