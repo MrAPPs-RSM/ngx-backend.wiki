@@ -58,6 +58,18 @@ Example of a select filter for column. Please note that **config.options** can b
 ## Actions
 
 Table actions can be **generalActions** which work on all the table data, and **actions** which work on a single row.
+All the actions have the same structure. Please note that **generalActions** and **actions.list** are arrays of action Objects, instead, **actions.add** is a single action object. 
+
+| Name      | Type   | Required | Description                                                                  |
+|-----------|--------|----------|------------------------------------------------------------------------------|
+| name      | string | yes      | Name of the action                                                           |
+| content   | string | yes      | Content of the action button (can be also HTML)                              |
+| class     | string | no       | Defines the color of the button: success | info | warning | danger | default |
+| enableOn  | string | no       | Enable action only if the boolean field of the row is true                   |
+| visibleOn | string | no       | Hide action only if the boolean field of the row is false                    |
+| config    | Object | yes      | Please see [config](#config)                                                 |
+
+ 
 
 
 
