@@ -1,4 +1,4 @@
-Profile page, is a simple page like all the other pages defined in your [setup.json](https://github.com/MrAPPs-RSM/ngx-backend/wiki/setup.json-example). Here is an example of its configuration:
+Profile page, is a simple page like all the other [pages](https://github.com/MrAPPs-RSM/ngx-backend/wiki/pages) defined in your [setup.json](https://github.com/MrAPPs-RSM/ngx-backend/wiki/setup.json-example). Here is an example of its configuration:
 
 ```json
 {
