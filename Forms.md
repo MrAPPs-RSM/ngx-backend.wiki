@@ -211,8 +211,7 @@ You must add the **options** property to define the options of the select. It ca
 ```
 
 You can add **multiple** property to define if the field can allow multiple selection.
-
-# TODO: explain dependsOn 
+You can add **dependsOn** property to define if the field options depend on a form value (only if options are from endpoint)
 
 ```json
 {
@@ -221,7 +220,8 @@ You can add **multiple** property to define if the field can allow multiple sele
   "label": "Select values",
   "placeholder": "Select...",
   "options": "endpoint/options",
-  "multiple": true
+  "multiple": true,
+  "dependsOn": ["anotherFieldKey", "anotherOneFieldKey"]
 }
 ```
 
@@ -243,6 +243,50 @@ You can add **multiple** property to define if the field can allow multiple sele
       ".jpeg"
     ]
   }
+}
+```
+
+### Map
+
+Since you will need two fields, you have to define two grouped fields
+```json
+{
+  "lat": {
+    "key": "lat",
+    "type": "number",
+    "label": "Latitude"
+  },
+  "lng": {
+    "key": "lng",
+    "type": "number",
+    "label": "Longitude"
+  }
+}
+```
+
+### List details
+
+```json
+{
+  "key": "details",
+  "type": "list_details",
+  "label": "Details",
+  "unique": true,
+  "drag": true,
+  "fields": [
+    {
+      "type": "select",
+      "key": "item",
+      "label": "Select item",
+      "placeholder": "No item selected",
+      "options": "item/options"
+    },
+    {
+      "key": "name",
+      "type": "text",
+      "label": "Name"
+    }
+  ]
 }
 ```
 
