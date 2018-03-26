@@ -82,8 +82,8 @@ Actually, ngx-backend supports the following field-types:
 * [Password](#password)
 * [Checkbox](#checkbox)
 * [Color](#color)
-* [Date time](#date)
-* [Date time range](#date-range)
+* [Date picker](#date)
+* [Date range picker](#date-range)
 * [Select](#select)
 * [File upload](#file-upload)
 * [Map](#map)
@@ -180,20 +180,18 @@ You can add the **isDateTime** property to choose if picker must select also tim
 
 ### Date range
 
-Since you will need two fields, you have to define two grouped [date fields](#date)
+In this case, **key** is a fake key, it's just a name that the control need. The real properties will be **fromKey** and **toKey**, and they are expected to be DATE or DATE_TIME properties in your database
+
 ```json
 {
-  "startDate": {
-    "key": "start",
-    "type": "date",
-    "label": "Start",
-    "isDateTime": true
-  },
-  "endDate": {
-    "key": "end",
-    "type": "date",
-    "label": "End",
-    "isDateTime": true
+  "type": "date_range",
+  "key": "date_range", 
+  "label": "Range",
+  "isDateTime": true,
+  "fromKey": "createdAt",
+  "toKey": "updatedAt",
+  "validators": {
+    "required": true
   }
 }
 ```
