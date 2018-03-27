@@ -41,8 +41,10 @@ Columns defines the structure of the table. Each key of the columns object has t
 
 Example of a select filter for column. Please note that **config.options** can be an array or a string which defines the endpoint to call to retrieve that array.
 
+Note: (see #70 for **key**)
 ```json
 "filter": {
+  "key": "someDifferentKey",
   "type": "select",
   "config": {
     "placeholder": "Select...",
