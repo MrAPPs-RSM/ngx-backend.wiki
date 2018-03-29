@@ -168,19 +168,27 @@ You can add the **checked** property to set a default value to the checkbox.
 
 ### Date
 
-You can add the **isDateTime** property to choose if picker must select also time or only date.
+You can add the **isDateTime** property to choose if picker must select also time or only date. If you need your initial value to be some specific time, you can set the **value** property.
+You can also define **max** or **min** to handle the date selection. 
+
+All these strings must be correct for the [Date.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse) function, or they can be "now".
+
 ```json
 {
   "key": "date",
   "type": "date",
   "label": "Date",
+  "value": "now",
+  "min": "now",
+  "max": "30 March 2018"
   "isDateTime": true
 }
 ```
 
 ### Date range
 
-In this case, **key** is a fake key, it's just a name that the control need. The real properties will be **fromKey** and **toKey**, and they are expected to be DATE or DATE_TIME properties in your database
+In this case, **key** is a fake key, it's just a name that the control need. The real properties will be **fromKey** and **toKey**, and they are expected to be DATE or DATE_TIME properties in your database.
+You can also define **max** or **min** to handle the date selection. They must be a string value supported by [Date.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse) or the string "now".
 
 ```json
 {
@@ -190,6 +198,8 @@ In this case, **key** is a fake key, it's just a name that the control need. The
   "isDateTime": true,
   "fromKey": "createdAt",
   "toKey": "updatedAt",
+  "min": "now",
+  "max": "30 March 2018"
   "validators": {
     "required": true
   }
