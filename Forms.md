@@ -180,7 +180,7 @@ All these strings must be correct for the [Date.parse](https://developer.mozilla
   "label": "Date",
   "value": "now",
   "min": "now",
-  "max": "30 March 2018"
+  "max": "30 March 2018",
   "isDateTime": true
 }
 ```
@@ -188,7 +188,6 @@ All these strings must be correct for the [Date.parse](https://developer.mozilla
 ### Date range
 
 In this case, **key** is a fake key, it's just a name that the control need. The real properties will be **fromKey** and **toKey**, and they are expected to be DATE or DATE_TIME properties in your database.
-You can also define **max** or **min** to handle the date selection. They must be a string value supported by [Date.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse) or the string "now".
 
 ```json
 {
