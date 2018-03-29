@@ -195,7 +195,7 @@ In this case, **key** is a fake key, it's just a name that the control need. The
   "fromKey": "createdAt",
   "toKey": "updatedAt",
   "min": "now",
-  "max": "30 March 2018"
+  "max": "30 March 2018",
   "validators": {
     "required": true
   }
