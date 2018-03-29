@@ -101,17 +101,13 @@ Actually, ngx-backend supports the following field-types:
 
 ### Textarea
 
-For tinyMce init, please see [tinyMce docs](https://www.tinymce.com/docs/)
-
 ```json
 {
   "key": "description",
   "type": "textarea",
   "label": "Description",
   "options": {
-    "tinyMce": {
-      "init": ""
-    }
+    "editor": true
   }
 }
 ```
