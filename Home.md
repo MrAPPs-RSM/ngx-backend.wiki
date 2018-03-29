@@ -12,7 +12,16 @@ In the folder *src/enviroments* put the following files into it:
 * enviroment.prod.ts (only for production)
 * [colors.scss](https://github.com/MrAPPs-RSM/ngx-backend/wiki/colors.scss-example)
 
-## Logo 
+## Assets & Logo 
 
-You can also add a logo to your backend, just add an image called **logo.png** inside *src/assets/images* (recommended size: 250x100). If you add a logo, you need to add an **logo** property equals to true in your [enviroment.ts](https://github.com/MrAPPs-RSM/ngx-backend/wiki/enviroment.ts-example)
+You can also add a logo to your backend, just add an image called **logo.png** inside *src/assets/images* (recommended size: 240x50). If you add a logo, you need to add an **logo** property in your [enviroment.ts](https://github.com/MrAPPs-RSM/ngx-backend/wiki/enviroment.ts-example).assets. Like this:
+
+```json```
+{
+"assets": {
+        "logo": "/assets/images/logo.png",
+        "imageError": "/assets/images/image-error.png"
+    }
+}
+```
 
