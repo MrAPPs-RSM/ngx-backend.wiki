@@ -255,6 +255,7 @@ You can add **dependsOn** property to define if the field options depend on a fo
 Since you will need two fields, you have to define two grouped fields
 ```json
 {
+  "type": "map",
   "lat": {
     "key": "lat",
     "type": "number",
