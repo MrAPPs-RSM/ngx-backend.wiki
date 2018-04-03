@@ -85,6 +85,7 @@ Actually, ngx-backend supports the following field-types:
 * [Color](#color)
 * [Date picker](#date)
 * [Date range picker](#date-range)
+* [Time table picker](#time-table)
 * [Select](#select)
 * [File upload](#file-upload)
 * [Map](#map)
@@ -196,6 +197,21 @@ In this case, **key** is a fake key, it's just a name that the control need. The
   "toKey": "updatedAt",
   "min": "now",
   "max": "30 March 2018",
+  "validators": {
+    "required": true
+  }
+}
+```
+
+### Time table
+
+Please see [#95](https://github.com/MrAPPs-RSM/ngx-backend/issues/95) for more information
+
+```json
+{
+  "type": "timetable",
+  "key": "hours",
+  "label": "Monday",
   "validators": {
     "required": true
   }
