@@ -216,6 +216,7 @@ You must add the **options** property to define the options of the select. It ca
 
 You can add **multiple** property to define if the field can allow multiple selection.
 You can add **dependsOn** property to define if the field options depend on a form value (only if options are from endpoint)
+You can add **lang** property if you need the select to be for multi-lang contents
 
 ```json
 {
@@ -225,6 +226,7 @@ You can add **dependsOn** property to define if the field options depend on a fo
   "placeholder": "Select...",
   "options": "endpoint/options",
   "multiple": true,
+  "lang": true,
   "dependsOn": ["anotherFieldKey", "anotherOneFieldKey"]
 }
 ```
