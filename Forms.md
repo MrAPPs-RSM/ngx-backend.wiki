@@ -90,6 +90,7 @@ Actually, ngx-backend supports the following field-types:
 * [File upload](#file-upload)
 * [Map](#map)
 * [List details](#list-details)
+* [GeoSearch](#geosearch)
 
 ### Text
 ```json
@@ -248,6 +249,7 @@ You can add **lang** property if you need the select to be for multi-lang conten
 ```
 
 ### File upload
+
 ```json
 {
   "key": "logo",
@@ -258,6 +260,9 @@ You can add **lang** property if you need the select to be for multi-lang conten
       "upload": "endoint/upload",
     },
     "multiple": true,
+    "mediaLibrary": {
+      "endpoint": "files"
+    },
     "maxFiles": 5,
     "allowedContentTypes": [
       ".png",
@@ -313,6 +318,35 @@ Since you will need two fields, you have to define two grouped fields
   ]
 }
 ```
+
+### GeoSearch
+
+Example: 
+```json
+{
+	"type": "geosearch",
+	"key": "geosearch",
+	"label": "Cerca indirizzo"
+}
+```
+
+**Note**: please use the string *"geosearch"* also as key for this type.
+The following field will be a search field that use [Google Geocoding API](https://developers.google.com/maps/documentation/geocoding/start) and the value of the field will be:
+
+```json
+{
+	"address": "Strada Alvania, 57",
+	"city": "Dogana",
+	"country": "San Marino",
+	"postcode": "47866",
+	"lat": 43.986244,
+	"lng": 12.986244
+}
+```
+
+So for example, you can use this type to auto-complete another fields like address, postcode, city or the location of your [map](#map). Check [this example](https://github.com/MrAPPs-RSM/ngx-backend/wiki/geolocation.json-example) to build a complete address form.
+
+
 
 
 ## API
