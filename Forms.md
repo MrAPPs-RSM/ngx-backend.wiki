@@ -5,6 +5,7 @@ Form is a type of page which can contains forms, it's useful to create or edit d
 | Name                 | Type    | Required | Description                                                          |
 |----------------------|---------|----------|----------------------------------------------------------------------|
 | title                | string  | no       | Title displayed in form header                                       |
+| onlyView             | boolean | no       | To define if the form will be only to view data  |
 | isEdit               | boolean | no       | Required if the form is for edit an entity |
 | putTranslationsFirst | boolean | no       | If true, the translatable fields are setted as first one  |
 | api                  | Object  | yes      | Api configuration                                                    |
