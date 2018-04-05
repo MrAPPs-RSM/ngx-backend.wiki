@@ -296,6 +296,7 @@ Since you will need two fields, you have to define two grouped fields
   "label": "Details",
   "unique": true,
   "drag": true,
+  "max": 7,
   "fields": [
     {
       "type": "select",
