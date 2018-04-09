@@ -1,4 +1,4 @@
-## NOTE: MUST BE UPDATE, some properties may not work
+## NOTE: MUST BE UPDATED, some properties may not work
 
 ```javascript
 {
