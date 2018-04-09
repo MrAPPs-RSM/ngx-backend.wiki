@@ -1,3 +1,5 @@
+## NOTE: MUST BE UPDATE, some properties may not work
+
 ```javascript
 {
   "contentLanguages": [
