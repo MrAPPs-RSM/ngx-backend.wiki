@@ -13,7 +13,7 @@ Table is a type of page you can create to display a list of data from your datab
 | drag.sortField | string  | no       | Default: 'weight'                                                                 |
 | drag.endpoint  | string  | no       | If not defined, it will be api.endpoint/sort                                      |
 | drag.method    | string  | no       | Method to use to call drag.endpoint. Default: patch                               |
-| noDataLabel    | string  | no       | Message to display when the api returns an empty result. Default: 'No data found' |
+| noDataMessage  | string  | no       | Message to display when the api returns an empty result. Default: 'No data found' |
 | columns        | Object  | yes      | Please see [columns](#columns)                                                    |
 | generalActions | Array   | no       | Please see [actions](#actions)                                                    |
 | actions        | Object  | no       | Table actions (edit, create, delete...)                                           |
