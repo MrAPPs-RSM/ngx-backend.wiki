@@ -42,7 +42,7 @@ Columns defines the structure of the table. Each key of the columns object has t
 If filter property is not defined, the table will handle it based on the column type. (text input for text, date range picker for dates, checkbox for booleans). If you need a select filter, please see [this](#select-filter).
 
 **Default value:** 
-You can set a default value for your filters, based on the **filter** set in **api.filter** or filters that are defined in query string parameters of the current table page. Example:
+You can set a default value for your filters, based on the **filter** set in **api.filter** or filters that are defined in query string parameters of the current table page. Or simply, you can directly define the default value. Example:
 
 ```json
 {
