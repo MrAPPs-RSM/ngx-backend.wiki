@@ -35,7 +35,34 @@ Columns defines the structure of the table. Each key of the columns object has t
 | hidden | boolean | no       | If true, column will be not visible                                                                         |
 | width  | string  | no       | Example: 10% (it may be used for numbers)                                                                   |
 | sort   | boolean | no       | If false, table data will not be sortable by column                                                         |
-| filter | Object  | no       | If not set, filter will be based on **type**.  You can create a select filter in [this way](#select-filter) |
+| filter | Object  | no       | If not set, filter will be based on **type**. See [filters](#filters) for further information. |
+
+### Filters
+
+If filter property is not defined, the table will handle it based on the column type. (text input for text, date range picker for dates, checkbox for booleans). If you need a select filter, please see [this](#select-filter).
+
+**Default value:** 
+You can set a default value for your filters, based on the **filter** set in **api.filter** or filters that are defined in query string parameters of the current table page. Example:
+
+```json
+{
+  "api": {
+    "endpoint": "some/endpoint",
+    "filter": "{'where': {'visible': true}}"
+  }
+}
+```
+
+Column:
+```json
+{
+  "type": "boolean",
+  "title": "Is visible",
+  "filter": {
+    "default": "where.visible"
+  }
+}
+```
 
 ### Select filter
 
