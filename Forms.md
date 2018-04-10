@@ -16,6 +16,7 @@ Form is a type of page which can contains forms, it's useful to create or edit d
 | submit.confirm       | boolean | no       | If true, a confirmation modal will be opened after submit            |
 | submit.refreshAfter  | boolean | no       | If true, refresh data after submit (makes a GET request to endpoint) |
 | submit.redirectAfter | string  | no       | Path to redirect after submit (eg: /list)                            |
+| submit.endpoint      | string  | no       | Endpoint where to send data (if you want to use a different one from api.endpoint)         |
 | fields               | Array   | yes      | Please see [fields](#fields)                                         |
 
 ## Fields
