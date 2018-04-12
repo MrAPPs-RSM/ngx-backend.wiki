@@ -8,6 +8,7 @@ Table is a type of page you can create to display a list of data from your datab
 | lang           | boolean | no       | If table has multi-lang content                                                   |
 | api            | Object  | yes      | Api configuration                                                                 |
 | api.endpoint   | string  | yes      | Endpoint to call to retrieve data                                                 |
+| api.countEndpoint | string  | no    | If endpoint to count is different than **api.endpoint**/count                     |
 | api.filter     | string  | no       | If enabled, table will call endpoint?filter=filter                                |
 | drag           | Object  | no       | If enabled, table will support the drag&drop to sort feature                      |
 | drag.sortField | string  | no       | Default: 'weight'                                                                 |
