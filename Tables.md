@@ -95,9 +95,38 @@ All the actions have the same structure. Please note that **generalActions** and
 | name      | string | yes      | Name of the action                                                           |
 | content   | string | yes      | Content of the action button (can be also HTML)                              |
 | class     | string | no       | Defines the color of the button: success | info | warning | danger | default |
-| enableOn  | string | no       | Enable action only if the boolean field of the row is true                   |
-| visibleOn | string | no       | Hide action only if the boolean field of the row is false                    |
+| enableOn  | string - Object | no | Please see [conditional actions](#conditional-actions)                    |
+| visibleOn | string - Object | no | Please see [conditional actions](#conditional-actions)                    |
 | config    | Object | yes      | Please see [config](#config)                                                 |
+
+### Conditional actions
+
+You can easily enable/disable or show/hide an action based on a condition of the row. There are 2 ways to do it:
+
+Setting the property to a **boolean value** that the **data-row** has:
+```json
+{
+  "enableOn": "someProp",
+  "visibleOn": "!anotherProp",
+}
+```
+In this case, the action will be enabled only if the current row has the property *someProp* equal to **true** and visible only if the current row has the property *anotherProp* equal to **false**.
+
+The another way to do this, is by composing a more complex condition: 
+```json
+{
+  "enableOn": {
+    "property": "someProp",
+    "operator": "neq",
+    "value": "someValue"
+  }
+}
+```
+In this case, the action will be enabled only if the current row has the property *someProp* **neq** (not equal) to *value*.
+If the operator is not set, by default, it will be **eq** (equal).
+
+
+ 
 
 ### Config
 
