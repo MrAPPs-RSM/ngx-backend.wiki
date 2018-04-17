@@ -252,11 +252,23 @@ You can add **lang** property if you need the select to be for multi-lang conten
 
 ### File upload
 
+**API:** 
+- Upload: POST request to *options.api.upload* to upload the file
+- Read: it's based on the field **key** (in the example is: *image*). So when the form makes the GET request to retrieve the entity data, the *image* property must have the following structure: 
 ```json
 {
-  "key": "logo",
+  "id": 1,
+  "url": "http://www.examples.com/item.png",
+  "type": "image/png"
+}
+```
+
+Example:
+```json
+{
+  "key": "image",
   "type": "file",
-  "label": "Logo",
+  "label": "Image",
   "options": {
     "api": {
       "upload": "endoint/upload",
@@ -265,7 +277,7 @@ You can add **lang** property if you need the select to be for multi-lang conten
     "mediaLibrary": {
       "endpoint": "files"
     },
-    "maxFiles": 5,
+    "maxFiles": 1,
     "allowedContentTypes": [
       ".png",
       ".jpg",
