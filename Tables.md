@@ -32,7 +32,7 @@ Columns defines the structure of the table. Each key of the columns object has t
 | Name   | Type    | Required | Description                                                                                                 |
 |--------|---------|----------|-------------------------------------------------------------------------------------------------------------|
 | title  | string  | yes      | Title of the column                                                                                         |
-| type   | string  | yes      | text | boolean | email | url | color | image                                                                |
+| type   | string  | yes      | text - boolean - email - url - color - image - icon - date                                                             |
 | hidden | boolean | no       | If true, column will be not visible                                                                         |
 | width  | string  | no       | Example: 10% (it may be used for numbers)                                                                   |
 | sort   | boolean | no       | If false, table data will not be sortable by column                                                         |
