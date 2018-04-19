@@ -130,7 +130,6 @@
                         "path": "castelli/create",
                         "params": {
                           "loadData": true,
-                          "id": true,
                           "endpoint": "castelli"
                         },
                         "titleField": "nome"
