@@ -94,6 +94,11 @@ Actually, ngx-backend supports the following field-types:
 * [List details](#list-details)
 * [GeoSearch](#geosearch)
 
+You can also add some "only View" fields: 
+
+* [Separator](#separator)
+* [Gallery](#gallery)
+
 ### Text
 ```json
 {
@@ -360,6 +365,30 @@ The following field will be a search field that use [Google Geocoding API](https
 
 So for example, you can use this type to auto-complete another fields like address, postcode, city or the location of your [map](#map). Check [this example](https://github.com/MrAPPs-RSM/ngx-backend/wiki/geolocation.json-example) to build a complete address form.
 
+
+## Only view fields
+
+### Separator
+
+{
+  "type": "separator",
+  "title": "Some title",
+  "icon": "fa fa-test",
+  "text": "Some text"
+}
+
+### Gallery
+
+```json
+{
+  "type": "gallery",
+  "label": "Gallery",
+  "options": {
+    "endpoint": "documents/list",
+    "download": true
+  }
+}
+```
 
 
 
