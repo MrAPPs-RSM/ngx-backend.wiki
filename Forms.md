@@ -370,12 +370,14 @@ So for example, you can use this type to auto-complete another fields like addre
 
 ### Separator
 
+```json
 {
   "type": "separator",
   "title": "Some title",
   "icon": "fa fa-test",
   "text": "Some text"
 }
+```
 
 ### Gallery
 
