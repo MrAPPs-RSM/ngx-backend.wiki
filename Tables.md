@@ -31,6 +31,7 @@ Columns defines the structure of the table. Each key of the columns object has t
 
 | Name   | Type    | Required | Description                                                                                                 |
 |--------|---------|----------|-------------------------------------------------------------------------------------------------------------|
+| key    | string  | no       | If column key is different than column name (useful for composed values). Note: this key will be used for API |
 | title  | string  | yes      | Title of the column                                                                                         |
 | type   | string  | yes      | text - boolean - email - url - color - image - icon - date                                                             |
 | hidden | boolean | no       | If true, column will be not visible                                                                         |
@@ -69,10 +70,8 @@ Column:
 
 Example of a select filter for column. Please note that **config.options** can be an array or a string which defines the endpoint to call to retrieve that array.
 
-Note: (see [#70](https://github.com/MrAPPs-RSM/ngx-backend/issues/70) for **key**)
 ```json
 "filter": {
-  "key": "someDifferentKey",
   "type": "select",
   "config": {
     "placeholder": "Select...",
