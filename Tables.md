@@ -205,11 +205,13 @@ If you want to make an action that will download a file, you can do this in the 
     "addFilters": true,
     "method": "get",
     "responseType": "file_download",
-    "file": {
+    "refreshAfter": false,
+    "forceDownload": true, //If API server sets the Content-disposition:attachment response header
+    // -- OR --
+    "file": {              //If API server returns che CSV content directly in the response body
       "name": "downloaded_file_name",
       "extension": "csv"
-    },
-    "refreshAfter": false
+    }
   }
 }
 ```
