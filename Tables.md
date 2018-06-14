@@ -208,9 +208,8 @@ NOTE: if the API server sets the Content-disposition:attachment response header,
     "method": "get",
     "responseType": "file_download",
     "refreshAfter": false,
-    "forceDownload": true, //If API server sets the Content-disposition:attachment response header
-    // -- OR --
-    "file": {              //If API server returns che CSV content directly in the response body
+    "forceDownload": true,
+    "file": {
       "name": "downloaded_file_name",
       "extension": "csv"
     }
