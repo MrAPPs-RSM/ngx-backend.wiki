@@ -195,6 +195,8 @@ Here are the examples for the basic CRUD operations
 
 If you want to make an action that will download a file, you can do this in the following way:
 
+NOTE: if the API server sets the Content-disposition:attachment response header, use the "forceDownload" parameter for direct download. Otherwise, if the server returns the CSV content directly in the response body, configure the "file" parameter for client-side download.
+
 ```json
 {
   "name": "Export csv",
