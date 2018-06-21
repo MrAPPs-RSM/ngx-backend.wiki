@@ -279,6 +279,7 @@ Example:
       "upload": "endoint/upload",
     },
     "multiple": true,
+    "canDrag": true,
     "mediaLibrary": {
       "endpoint": "files"
     },
