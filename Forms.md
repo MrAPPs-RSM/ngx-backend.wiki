@@ -93,7 +93,7 @@ Actually, ngx-backend supports the following field-types:
 * [Map](#map)
 * [List details](#list-details)
 * [GeoSearch](#geosearch)
-* [Cloudinary manager](#161)
+* [Cloudinary manager](https://github.com/MrAPPs-RSM/ngx-backend/pull/161)
 
 You can also add some "only View" fields: 
 
