@@ -70,6 +70,8 @@ Column:
 
 Example of a select filter for column. Please note that **config.options** can be an array or a string which defines the endpoint to call to retrieve that array.
 
+If you want to use the autocomplete function (data is refreshed every time the user types something in the text field), avoid the **config.options** option and use instead **config.search**, providing the endpoint to call.
+
 ```json
 "filter": {
   "type": "select",
@@ -79,7 +81,10 @@ Example of a select filter for column. Please note that **config.options** can b
       {"id": 1, "text": "Value 1"},
       {"id": 2, "text": "Value 2"},
     ],
-    "options": "endpoint/options"
+    "options": "endpoint/options",
+    "search": {
+        "endpoint": "endpoint/search"
+    }
   }
 }
 ```
