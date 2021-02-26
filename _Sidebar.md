@@ -5,6 +5,7 @@
     * [Dashboard](https://github.com/MrAPPs-RSM/ngx-backend/wiki/dashboard)
     * [Tables](https://github.com/MrAPPs-RSM/ngx-backend/wiki/tables)
     * [Forms](https://github.com/MrAPPs-RSM/ngx-backend/wiki/forms)
+    * [Calendar](https://github.com/MrAPPs-RSM/ngx-backend/wiki/Calendar)
 
 * File examples
     * [enviroment.ts](https://github.com/MrAPPs-RSM/ngx-backend/wiki/enviroment.ts-example)
