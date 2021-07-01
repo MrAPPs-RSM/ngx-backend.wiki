@@ -47,6 +47,7 @@ As you have noticed, this keys are arrays of fields. Each field has the followin
 | hidden      | boolean | no       | If true, it will be a hidden field                       |
 | disabled    | boolean | no       | If true, it will be a disabled field (readonly)          |
 | validators  | Object  | no       | Please see [validators](#validators)                     |
+| visibleOn   | Object  | no       | Please see [visibleOn](#visibleOn)                       |
 
 ## Validators 
 
@@ -70,6 +71,18 @@ Validators can be set on fields like the following way:
   "pattern": "some_regex_pattern",
   "min": 0,
   "max: 100
+}
+```
+
+## VisibleOn
+It can be used for show or hide field based on value of another form field.
+
+VisibleOn property can be set on fields like the following way:
+
+```json
+...
+"visibleOn" {
+  "fieldKeyName": "value"
 }
 ```
 
