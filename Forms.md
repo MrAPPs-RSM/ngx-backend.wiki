@@ -8,6 +8,7 @@ Form is a type of page which can contains forms, it's useful to create or edit d
 | onlyView             | boolean | no       | To define if the form will be only to view data  |
 | isEdit               | boolean | no       | Required if the form is for edit an entity |
 | putTranslationsFirst | boolean | no       | If true, the translatable fields are setted as first one  |
+| putFilesOnLanguages | boolean | no       | If true, user can choose which language have same files  |
 | api                  | Object  | yes      | Api configuration                                                    |
 | api.endpoint         | string  | yes      | Endpoint where to send/retrieve data                                 |
 | api.filter           | string  | no       | If enabled, form will call endpoint?filter=filter                    |
