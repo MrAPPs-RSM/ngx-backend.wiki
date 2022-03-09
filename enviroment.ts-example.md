@@ -1,26 +1,39 @@
 ```typescript
-export const environment = {
+export const environment: Environment = {
     production: false,
-    name: 'Ngx Backend',
+    name: 'Admin Console',
     logo: true,
+    assets: {
+        logo: '',
+        imageError: ''
+    },
+    currentLang: 'it',
+    domains: false,
     api: {
-        baseFilesUrl: 'http://0.0.0.0:5555/files/output/',
-        baseUrl: 'http://0.0.0.0:5555/api/',
+        baseUrl: 'http://localhost:3000/api/',
         setupEndpoint: 'setup'
     },
     auth: {
+        credentials: {
+            'username': 'username',
+            'password': 'password'
+        },
         tokenKey: 'access_token',
+        refreshToken: {
+            endpoint: 'users/refresh-token'
+        },
         login: {
-            endpoint: 'persons/login?include=user',
+            endpoint: 'users/login',
             form: {
-                title: 'Ngx Backend - Login',
+                title: 'Login',
+                class: 'col-sm-12 primary',
                 fields: {
                     base: [
                         {
-                            key: 'username',
+                            key: 'email',
                             type: 'text',
-                            label: 'Username',
-                            placeholder: 'Username',
+                            label: 'Email',
+                            placeholder: 'Email',
                             validators: {
                                 required: true
                             }
@@ -31,8 +44,7 @@ export const environment = {
                             label: 'Password',
                             placeholder: 'Password',
                             validators: {
-                                required: true,
-                                minLength: 4
+                                required: true
                             }
                         }
                     ],
@@ -43,22 +55,24 @@ export const environment = {
                 buttons: [
                     {
                         class: 'btn-sm btn-link no-padding',
-                        content: 'Forgot password?',
-                        path: '/password-reset'
+                        content: 'Password dimenticata ?',
+                        config: {
+                            path: '/password-reset'
+                        }
                     }
                 ],
                 isLoginForm: true
             }
         },
         passwordReset: {
-            endpoint: 'api-endpoint',
+            endpoint: '/reset-password',
             form: {
                 class: 'col-sm-12 primary',
                 title: 'Password reset',
                 fields: {
                     base: [
                         {
-                            key: 'email',
+                            key: 'username',
                             type: 'text',
                             label: 'Email',
                             placeholder: 'Email',
@@ -83,7 +97,7 @@ export const environment = {
             }
         },
         passwordChange: {
-            endpoint: 'api-change-password-endpoint',
+            endpoint: '/change-password',
             form: {
                 class: 'col-sm-12 primary',
                 title: 'Change password',
